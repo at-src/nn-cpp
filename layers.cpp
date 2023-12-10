@@ -72,6 +72,7 @@ public:
     }
     
     std::vector<double> backward(const std::vector<double>& error, double lr) override {
+        (void)lr;
         auto deriv = apply_sigmoid_derivative(last_input);
         return vector_multiply(error, deriv);
     }
@@ -85,6 +86,7 @@ public:
     }
     
     std::vector<double> backward(const std::vector<double>& error, double lr) override {
+        (void)lr;
         auto deriv = apply_relu_derivative(last_input);
         return vector_multiply(error, deriv);
     }
@@ -98,6 +100,7 @@ public:
     }
     
     std::vector<double> backward(const std::vector<double>& error, double lr) override {
+        (void)lr;
         auto deriv = apply_tanh_derivative(last_input);
         return vector_multiply(error, deriv);
     }
@@ -116,6 +119,7 @@ public:
     }
     
     std::vector<double> backward(const std::vector<double>& error, double lr) override {
+        (void)lr;
         auto deriv = apply_leaky_relu_derivative(last_input, alpha);
         return vector_multiply(error, deriv);
     }
@@ -129,6 +133,7 @@ public:
     }
     
     std::vector<double> backward(const std::vector<double>& error, double lr) override {
+        (void)lr;
         return error;
     }
 };

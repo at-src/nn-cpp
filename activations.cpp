@@ -41,6 +41,7 @@ double linear_activation(double x) {
 }
 
 double linear_derivative(double x) {
+    (void)x;
     return 1.0;
 }
 
